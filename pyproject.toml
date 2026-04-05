@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "videomaker"
+version = "0.1.0"
+description = "AI-powered video editing pipeline: from raw footage to DaVinci Resolve project"
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.9",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "scenedetect[opencv]>=0.6",
+    "librosa>=0.10",
+    "numpy>=1.24",
+    "Pillow>=10.0",
+    "lancedb>=0.4",
+    "pyarrow>=14.0",
+    "open-clip-torch>=2.24",
+    "torch>=2.0",
+    "torchvision>=0.15",
+    "sqlite-utils>=3.35",
+]
+
+[project.optional-dependencies]
+ai = [
+    "anthropic>=0.40",
+    "openai>=1.0",
+    "google-genai>=1.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+videomaker = "videomaker.cli:app"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
